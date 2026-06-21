@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#8B5CF6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma liste — ANISORA</title>
+<meta name="description" content="Tous les anime que tu as mis de côté pour regarder plus tard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-row">
+    <a class="brand" href="index.html"><span class="mark"></span>ANISORA<span class="dot">.</span></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="planning.html">Planning</a>
+
+      <a href="watchlist.html" class="active nav-watchlist-link">
+        Ma liste
+        <span class="watchlist-badge" style="display:none;" aria-live="polite"></span>
+      </a>
+    </nav>
+    <div class="nav-actions">
+      <form class="nav-search" data-nav-search role="search" aria-label="Recherche">
+        <span data-icon="search" aria-hidden="true"></span>
+        <input type="search" placeholder="Rechercher un anime…" aria-label="Rechercher un anime">
+      </form>
+      <button class="btn-icon nav-burger" aria-label="Ouvrir le menu"><span data-icon="menu"></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" role="dialog" aria-modal="true" aria-label="Menu navigation">
+  <div class="drawer-panel">
+    <button class="btn-icon drawer-close" aria-label="Fermer le menu"><span data-icon="x"></span></button>
+    <a href="index.html">Accueil</a>
+    <a href="catalogue.html">Catalogue</a>
+    <a href="planning.html">Planning</a>
+    <a href="watchlist.html">Ma liste</a>
+  </div>
+</div>
+
+<main>
+  <section class="cata-head container" aria-labelledby="wl-title">
+    <h1 class="h1" id="wl-title" style="font-size:clamp(2rem,4vw,2.8rem);">Ma liste</h1>
+    <!-- BUG 9 CORRIGÉ : description mise à jour (stockage serveur, pas navigateur) -->
+    <p class="lede" style="margin-top:10px;">Les anime que tu as mis de côté — sauvegardés sur le serveur.</p>
+  </section>
+
+  <section class="container">
+    <div class="results-meta">
+      <span id="wl-count" aria-live="polite"></span>
+      <button class="btn btn-ghost" id="wl-clear-btn" style="display:none;padding:6px 16px;height:auto;font-size:0.82rem;">
+        <span data-icon="x"></span> Tout effacer
+      </button>
+    </div>
+    <div class="grid-cata" id="wl-grid" role="list" aria-label="Ma liste d'anime"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:0;padding-top:0;">
+      <span>© 2026 ANISORA</span>
+      <span class="mono"> All rights reserved</span>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/icons.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/watchlist.js"></script>
+<!-- BUG 1 & 2 CORRIGÉS : watchlist-page.js chargé une seule fois, nav.js avant le script de page -->
+<script defer src="js/nav.js"></script>
+<script defer src="js/watchlist-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B388FF"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8E7CFF"/>
+      <stop offset="100%" stop-color="#6356C9"/>
+    </radialGradient>
+  </defs>
+  <!-- fond pill -->
+  <rect width="32" height="32" rx="8" fill="#0B0911"/>
+  <!-- cercle conic simulé avec deux arcs -->
+  <circle cx="16" cy="16" r="11" fill="none" stroke="url(#g1)" stroke-width="2.5" stroke-dasharray="34 35" stroke-linecap="round"/>
+  <circle cx="16" cy="16" r="11" fill="none" stroke="url(#g2)" stroke-width="2.5" stroke-dasharray="34 35" stroke-dashoffset="35" stroke-linecap="round"/>
+  <!-- inner dot -->
+  <circle cx="16" cy="16" r="4.5" fill="url(#g1)"/>
+  <circle cx="16" cy="16" r="2" fill="#0B0911"/>
+</svg>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#8B5CF6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue — ANISORA</title>
+<meta name="description" content="Recherche et filtre les anime par genre, statut et popularité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-row">
+    <a class="brand" href="index.html"><span class="mark"></span>ANISORA<span class="dot">.</span></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html" class="active">Catalogue</a>
+      <a href="planning.html">Planning</a>
+
+      <a href="watchlist.html" class="nav-watchlist-link">
+        Ma liste
+        <span class="watchlist-badge" style="display:none;" aria-live="polite"></span>
+      </a>
+    </nav>
+    <div class="nav-actions">
+      <form class="nav-search" data-nav-search role="search" aria-label="Recherche">
+        <span data-icon="search"></span>
+        <input type="search" placeholder="Rechercher un anime…" aria-label="Rechercher un anime">
+      </form>
+      <button class="btn-icon nav-burger" aria-label="Ouvrir le menu"><span data-icon="menu"></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" role="dialog" aria-modal="true" aria-label="Menu navigation">
+  <div class="drawer-panel">
+    <button class="btn-icon drawer-close" aria-label="Fermer"><span data-icon="x"></span></button>
+    <a href="index.html">Accueil</a>
+    <a href="catalogue.html">Catalogue</a>
+    <a href="planning.html">Planning</a>
+
+    <a href="watchlist.html">Ma liste</a>
+  </div>
+</div>
+
+<main>
+  <section class="cata-head container">
+    <h1 class="h1" style="font-size:clamp(2rem,4vw,2.8rem);">Trouve ton prochain anime</h1>
+    <p class="lede" style="margin-top:10px;">Filtre par genre ou popularité — recherche instantanée.</p>
+
+    <div class="filters-bar">
+      <div class="search-big">
+        <span data-icon="search"></span>
+        <input type="text" id="search-input" placeholder="Titre, ex. Demon Slayer…" autocomplete="off">
+      </div>
+      <div class="select-wrap">
+        <select id="filter-genre" aria-label="Genre"></select>
+        <span data-icon="chevronDown"></span>
+      </div>
+      <div class="select-wrap">
+        <select id="filter-order" aria-label="Trier par">
+          <option value="popularity">Popularité</option>
+          <option value="top">Mieux notés</option>
+        </select>
+        <span data-icon="chevronDown"></span>
+      </div>
+    </div>
+
+    <div class="chips-row"></div>
+  </section>
+
+  <section class="container">
+    <div class="results-meta">
+      <span id="results-count">Chargement…</span>
+    </div>
+    <div class="grid-cata"></div>
+    <div class="load-more">
+      <button class="btn btn-ghost" id="load-more-btn" style="display:none;">
+        Charger plus<span data-icon="chevronDown"></span>
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:0;padding-top:0;">
+      <span>© 2026 ANISORA</span>
+      <span class="mono"> All rights reserved</span>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/icons.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/watchlist.js"></script>
+<script defer src="js/nav.js"></script>
+<script defer src="js/catalogue.js"></script>
+</body>
+</html>

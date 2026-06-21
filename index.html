@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#8B5CF6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANISORA — Explore l'anime, sans frontières</title>
+<meta name="description" content="Catalogue d'anime : tendances, saisons en cours, fiches détaillées et filtres avancés.">
+<meta property="og:title" content="ANISORA">
+<meta property="og:description" content="Découverte, classement et suivi d'anime — données MyAnimeList.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-row">
+    <a class="brand" href="index.html">
+      <span class="mark"></span>ANISORA<span class="dot">.</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="planning.html">Planning</a>
+      <a href="watchlist.html" class="nav-watchlist-link">
+        Ma liste
+        <span class="watchlist-badge" style="display:none;" aria-live="polite"></span>
+      </a>
+    </nav>
+    <div class="nav-actions">
+      <form class="nav-search" data-nav-search role="search" aria-label="Recherche">
+        <span data-icon="search" aria-hidden="true"></span>
+        <input type="search" placeholder="Rechercher un anime…" aria-label="Rechercher un anime">
+      </form>
+      <button class="btn-icon nav-burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span data-icon="menu"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" role="dialog" aria-modal="true" aria-label="Menu navigation">
+  <div class="drawer-panel">
+    <button class="btn-icon drawer-close" aria-label="Fermer le menu"><span data-icon="x"></span></button>
+    <a href="index.html">Accueil</a>
+    <a href="catalogue.html">Catalogue</a>
+    <a href="planning.html">Planning</a>
+    <a href="watchlist.html">Ma liste</a>
+  </div>
+</div>
+
+<main>
+
+  <section class="hero" aria-label="Anime en vedette">
+    <div class="hero-bg skel" style="position:absolute;inset:0;" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1 class="hero-title">&nbsp;</h1>
+        <p class="lede hero-lede"></p>
+        <div class="hero-meta" aria-label="Informations"></div>
+        <div class="hero-actions">
+          <a class="btn btn-primary hero-watch" href="#"><span data-icon="play" data-fill></span>Voir la fiche</a>
+          <a class="btn btn-ghost hero-info" href="#"><span data-icon="info"></span>Plus d'infos</a>
+        </div>
+      </div>
+      <div class="hero-poster skel" aria-hidden="true">
+        <img class="hero-poster-img" alt="" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="trending-title">
+    <div class="section-head">
+      <div>
+        <h2 id="trending-title">Tendances du moment</h2>
+      </div>
+      <a class="links" href="catalogue.html?order=top">Tout voir<span data-icon="arrowRight"></span></a>
+    </div>
+    <div class="rail rail-trending" role="list" aria-label="Anime tendances"></div>
+  </section>
+
+  <section class="section container" aria-labelledby="genres-title">
+    <div class="section-head">
+      <div>
+        <h2 id="genres-title">Parcourir par genre</h2>
+      </div>
+    </div>
+    <div class="genre-grid"></div>
+  </section>
+
+  <section class="section container" aria-labelledby="season-title">
+    <div class="section-head">
+      <div>
+        <h2 id="season-title">Actuellement diffusés</h2>
+      </div>
+      <a class="links" href="catalogue.html">Tout voir<span data-icon="arrowRight"></span></a>
+    </div>
+    <div class="rail rail-season" role="list" aria-label="Anime de la saison"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="mark"></span>ANISORA<span class="dot">.</span></a>
+        <p class="muted" style="margin-top:14px;max-width:32ch;">Découvre, suis et explore les anime</p>
+      </div>
+      <div>
+        <h4>Naviguer</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="catalogue.html">Catalogue</a></li>
+          <li><a href="planning.html">Planning</a></li>
+          <li><a href="watchlist.html">Ma liste</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Genres</h4>
+        <ul>
+          <li><a href="catalogue.html?genre=1">Action</a></li>
+          <li><a href="catalogue.html?genre=22">Romance</a></li>
+          <li><a href="catalogue.html?genre=10">Fantastique</a></li>
+          <li><a href="catalogue.html?genre=24">Sci-Fi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>À propos</h4>
+        <ul>
+          <li><a href="https://www.paypal.com/donate/?hosted_button_id=3FBNLMGT3JAJ2" target="_blank" rel="noopener">Soutenir la palestine</a></li>
+          <li><a href="https://discord.gg/huQb3CbMJC" target="_blank" rel="noopener">Discord</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ANISORA</span>
+      <span class="mono"> All rights reserved</span>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/icons.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/watchlist.js"></script>
+<script defer src="js/nav.js"></script>
+<script defer src="js/home.js"></script>
+</body>
+</html>
